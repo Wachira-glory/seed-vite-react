@@ -16,6 +16,23 @@ export function SocialAuthButton({ mode = 'login' }: { mode?: 'login' | 'signup'
       setIsLoading(false)
       // In a real app, you might want to show this error in the UI
     }
+    
+    // Ensure spinner stops if user cancels or returns without a full page reload
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        setIsLoading(false)
+        document.removeEventListener('visibilitychange', handleVisibilityChange)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    
+    // Fallback timeout just in case
+    setTimeout(() => {
+      if (document.visibilityState === 'visible') {
+        setIsLoading(false)
+        document.removeEventListener('visibilitychange', handleVisibilityChange)
+      }
+    }, 2000)
   }
 
   return (

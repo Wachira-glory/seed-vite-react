@@ -8,10 +8,6 @@ This file tracks recommended features and architectural improvements for the app
     - **Goal**: Implement a theme store and Tailwind dark mode support.
     - **Why**: Standard feature for modern developer/financial tools.
 
-- [ ] **Loading Progress Bar (NProgress)**
-    - **Goal**: Add a top-bar progress indicator for route transitions.
-    - **Why**: Provides visual feedback during lazy-loading delays.
-
 ## 2. Testing
 
 - [ ] **E2E Testing**

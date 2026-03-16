@@ -40,7 +40,7 @@ The stack is optimized for:
 Located in `src/components/ui/`. Managed via `uiStore`.
 
 *   **Feedback**: `FlashContainer` (toasts), `Modal` (global dialog).
-*   **Status**: `Loader`, `Skeleton`, `ErrorFallback`, `NotFoundPage`.
+*   **Status**: `Loader`, `Skeleton`, `ErrorFallback`, `NotFoundPage`, `ProgressBar`.
 *   **Navigation**: `Breadcrumbs` (auto-generated from router data).
 *   **SEO**: `SeoHead` (meta tags).
 
