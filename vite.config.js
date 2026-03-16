@@ -38,6 +38,6 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
-    base: './',
+    base: env.BASE_URL || '/',
   }
 })

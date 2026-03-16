@@ -4,6 +4,7 @@ pages:
   stage: deploy
   script:
     - npm ci
+    - export BASE_URL="$(node -p 'new URL(process.env.CI_PAGES_URL).pathname.replace(/\/$/, "") + "/"')"
     - npm run build
     - cp dist/index.html dist/404.html
     - rm -rf public

@@ -143,8 +143,11 @@ const routeTree = rootRoute.addChildren([
 ])
 
 export function createAppRouter() {
+  const baseUrl = import.meta.env.BASE_URL || '/'
+  const basepath = baseUrl === '/' ? '/' : baseUrl.replace(/\/$/, '')
   const router = createRouter({
     routeTree,
+    basepath,
     defaultNotFoundComponent: NotFoundPage
   })
 
