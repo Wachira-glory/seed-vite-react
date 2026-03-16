@@ -32,6 +32,7 @@ This file tracks recommended features and architectural improvements for the app
         - [x] Add Supabase Callback URL to Google Console.
         - [x] Add Google Client ID/Secret to Supabase Auth Providers.
         - [x] Test Login/Signup flows with real Google account.
+        - [ ] Configure Supabase Auth URL allowlist for deployed environments (Site URL + Additional Redirect URLs), including GitLab Pages.
 
 - [x] **Secure User Deletion (Self-Service)**
     - **Goal**: Allow users to delete their own account securely (required for fixing the OAuth loophole).
