@@ -31,14 +31,18 @@ export const authService = {
     useAuthStore.getState().setError(null)
     
     // Configure session persistence based on rememberMe preference
-    // 'local' (localStorage) persists across browser restarts (Remember Me)
-    // 'session' (sessionStorage) clears when tab closes (Don't Remember Me)
-    const persistence = rememberMe ? browserLocalPersistence : browserSessionPersistence
-    
-    // setPersistence returns a promise that resolves when the persistence is set
-    // This affects all future auth calls on this client instance
-    // Note: This might sign out the user if they were already signed in with a different persistence
-    await supabase.auth.setPersistence(persistence as any)
+    // Note: setPersistence might not be available on all supabase client instances or versions
+    // If it fails, we log it and proceed with default persistence
+    try {
+        const persistence = rememberMe ? browserLocalPersistence : browserSessionPersistence
+        // @ts-ignore - setPersistence is not typed in all versions of supabase-js
+        if (typeof supabase.auth.setPersistence === 'function') {
+             // @ts-ignore
+            await supabase.auth.setPersistence(persistence)
+        }
+    } catch (err) {
+        console.warn('Failed to set auth persistence:', err)
+    }
 
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
