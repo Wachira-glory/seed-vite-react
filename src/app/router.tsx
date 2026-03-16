@@ -7,12 +7,14 @@ import { NotFoundPage } from '@/components/ui/NotFoundPage'
 import { ErrorFallback } from '@/components/ui/ErrorFallback'
 import { FlashContainer } from '@/components/ui/FlashContainer'
 import { Modal } from '@/components/ui/Modal'
+import { ProgressBar } from '@/components/ui/ProgressBar'
 
 import { useAuthStore } from '@/features/public/auth/stores/authStore'
 
 const rootRoute = createRootRoute({
   component: () => (
     <>
+      <ProgressBar />
       <FlashContainer />
       <Modal />
       <Outlet />

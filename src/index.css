@@ -5,3 +5,13 @@
     @apply cursor-pointer;
   }
 }
+
+/* nprogress custom style */
+#nprogress .bar {
+  @apply bg-blue-600 !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px theme('colors.blue.600'), 0 0 5px theme('colors.blue.600') !important;
+}
