@@ -26,10 +26,10 @@ The stack is optimized for:
 *   **Routing**: **TanStack Router** with lazy loading.
     *   **Protected Routes**: Use `authGuard`.
     *   **Guest Routes**: Use `guestGuard` (redirects logged-in users).
-*   **State Management**:
+*   **Client State (Zustand)**:
     *   **Server**: TanStack Query (encapsulated in feature hooks).
     *   **Client/Realtime**: Zustand (feature-scoped stores).
-*   **Realtime**: WebSocket -> Event Bus -> Feature Processor -> Zustand Store.
+*   **Realtime**: Supabase Realtime (Broadcast, Presence, Postgres Changes) -> Feature Hooks.
 *   **SSG**: Selective pre-rendering for SEO-critical pages (like landing). Automated via `src/static-build.tsx` crawling routes with `staticData: { ssg: true }`.
 *   **Testing**: Vitest + React Testing Library. Tests co-located with source files.
 
@@ -40,7 +40,7 @@ The stack is optimized for:
 Located in `src/components/ui/`. Managed via `uiStore`.
 
 *   **Feedback**: `FlashContainer` (toasts), `Modal` (global dialog).
-*   **Status**: `Loader`, `Skeleton`, `ErrorFallback`, `NotFoundPage`, `ProgressBar`.
+*   **Status**: `Loader`, `Skeleton`, `ErrorFallback`, `NotFoundPage`, `ProgressBar` (nprogress).
 *   **Navigation**: `Breadcrumbs` (auto-generated from router data).
 *   **SEO**: `SeoHead` (meta tags).
 
@@ -228,24 +228,17 @@ export function useTodoQuery(id: number) {
 
 # Realtime Architecture
 
-Realtime updates must follow this flow, encapsulated within features:
+Realtime features are now implemented using **Supabase Realtime** strategies, accessed directly via feature-specific hooks.
 
-```
-Generic WebSocketClient (src/realtime/websocket.ts)
-   ↓
-Feature Socket Instance (e.g., src/features/hello/services/helloSocket.ts)
-   ↓
-Global Event Bus (src/realtime/eventBus.ts)
-   ↓
-Feature Event Processor (e.g., src/features/hello/services/eventProcessor.ts)
-   ↓
-Feature Zustand Store (e.g., src/features/hello/stores/helloStore.ts)
-   ↓
-React Components
-```
+*   **Broadcast**: For ephemeral, low-latency events (e.g., Typing Indicators, Mouse Cursors).
+    *   *Implementation*: `useBroadcast` hook.
+*   **Presence**: For tracking user online status.
+    *   *Implementation*: `usePresence` hook.
+*   **CDC (Postgres Changes)**: For syncing critical data from the database (e.g., Feeds, Payments).
+    *   *Implementation*: `useCdc` hook (Subscribe -> Fetch Pattern).
 
-### Decoupled Realtime Setup
-Event processors should be initialized when the feature's Layout or Root component mounts, *not* globally in `providers.tsx`. This ensures the feature can be safely deleted without breaking global initialization logic.
+### Legacy WebSocket
+A legacy `WebSocketClient` and `EventBus` are still available in `src/realtime/` for connecting to raw WebSocket servers if needed, but Supabase Realtime is preferred for new features.
 
 ---
 
@@ -275,7 +268,7 @@ This architecture provides:
 *   **Fast Development**: Vite and Hot Module Replacement.
 *   **Scalable Routing**: TanStack Router.
 *   **Reliable Server State**: TanStack Query.
-*   **Atomic Realtime Updates**: WebSockets + Event Bus + Zustand.
+*   **Production Realtime**: Supabase Realtime (Broadcast/Presence/CDC).
 *   **Selective SSG**: Best of both worlds (SEO + SPA).
 
 It is designed for **realtime financial dashboards, developer platforms, and streaming data systems**.

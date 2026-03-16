@@ -10,6 +10,7 @@ import { Eye, EyeOff } from 'lucide-react'
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
+  rememberMe: z.boolean().optional(),
 })
 
 type LoginFormData = z.infer<typeof loginSchema>
@@ -25,12 +26,15 @@ export function LoginForm() {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    defaultValues: {
+      rememberMe: true
+    }
   })
 
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true)
 
-    const { error } = await authService.signIn(data.email, data.password)
+    const { error } = await authService.signIn(data.email, data.password, data.rememberMe)
     
     if (!error) {
       // Navigate to home page after successful login
@@ -100,8 +104,8 @@ export function LoginForm() {
           <div className="flex items-center">
             <input
               id="remember-me"
-              name="remember-me"
               type="checkbox"
+              {...register('rememberMe')}
               className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
             />
             <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
