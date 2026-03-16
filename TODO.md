@@ -97,19 +97,34 @@ alter publication supabase_realtime add table public.realtime_posts;
 -- 3. Enable Row Level Security (RLS)
 alter table public.realtime_posts enable row level security;
 
--- 4. Create Policy to allow everyone to read (for demo purposes)
-create policy "Allow public read access"
+-- 4. Create Policy to allow authenticated users to read
+create policy "Allow authenticated read access"
   on public.realtime_posts
   for select
-  to anon, authenticated
+  to authenticated
   using (true);
 
--- 5. Create Policy to allow everyone to insert (for demo purposes)
-create policy "Allow public insert access"
+-- 5. Create Policy to allow authenticated users to insert
+create policy "Allow authenticated insert access"
   on public.realtime_posts
   for insert
-  to anon, authenticated
+  to authenticated
   with check (true);
+
+-- 6. Create Policy to allow authenticated users to update
+create policy "Allow authenticated update access"
+  on public.realtime_posts
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+-- 7. Create Policy to allow authenticated users to delete
+create policy "Allow authenticated delete access"
+  on public.realtime_posts
+  for delete
+  to authenticated
+  using (true);
 
 -- Note: In a real app, restrict insert/update/delete to authenticated users or specific roles!
 ```

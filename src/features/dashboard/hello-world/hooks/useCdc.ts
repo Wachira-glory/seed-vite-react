@@ -12,9 +12,6 @@ export function useCdc() {
   const [status, setStatus] = useState<'connected' | 'disconnected' | 'connecting' | 'error'>('disconnected')
 
   useEffect(() => {
-    // Initial fetch
-    fetchPosts()
-
     setStatus('connecting')
     
     // Subscribe to realtime changes
@@ -26,15 +23,15 @@ export function useCdc() {
           schema: 'public',
           table: 'realtime_posts',
         },
-        (payload) => {
-          console.log('[CDC] Change received:', payload)
+        (payload: any) => {
           handleRealtimeEvent(payload)
         }
       )
-      .subscribe((status, err) => {
-        console.log('[CDC] Subscription status:', status, err)
+      .subscribe((status: string, err: Error) => {
         if (status === 'SUBSCRIBED') {
           setStatus('connected')
+          // Fetch data ONLY after we are successfully subscribed to avoid race conditions
+          fetchPosts()
         } else if (status === 'CLOSED') {
           setStatus('disconnected')
         } else if (status === 'CHANNEL_ERROR') {
@@ -68,7 +65,11 @@ export function useCdc() {
     // Typically for DELETE, oldRecord contains { id: ... }
 
     if (eventType === 'INSERT') {
-      setPosts((prev) => [newRecord, ...prev].slice(0, 10))
+      setPosts((prev) => {
+        // Prevent duplicates if we received the event before the fetch completed
+        if (prev.some(p => p.id === newRecord.id)) return prev
+        return [newRecord, ...prev].slice(0, 10)
+      })
     } else if (eventType === 'DELETE') {
       // Use oldRecord.id for deletion
       setPosts((prev) => prev.filter((post) => post.id !== oldRecord.id))
@@ -90,7 +91,6 @@ export function useCdc() {
     const { error } = await supabase.from('realtime_posts').delete().eq('id', id)
     if (error) {
       console.error('[CDC] Error deleting post:', error)
-      alert('Error deleting post: ' + error.message)
     }
   }
 
@@ -98,7 +98,6 @@ export function useCdc() {
     const { error } = await supabase.from('realtime_posts').update({ content }).eq('id', id)
     if (error) {
       console.error('[CDC] Error updating post:', error)
-      alert('Error updating post: ' + error.message)
     }
   }
 

@@ -8,7 +8,9 @@ export function BroadcastDemo() {
     status,
     lastError,
     sendMessage,
-    toggleConnection
+    toggleConnection,
+    handleTyping,
+    typingUsers
   } = useBroadcast()
 
   const handleSend = () => {
@@ -57,7 +59,10 @@ export function BroadcastDemo() {
         <input
           type="text"
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value)
+            handleTyping()
+          }}
           placeholder="Type a message..."
           disabled={status !== 'connected'}
           className="flex-1 border rounded px-3 py-2 disabled:bg-gray-100 disabled:text-gray-400"
@@ -71,6 +76,14 @@ export function BroadcastDemo() {
           Send
         </button>
       </div>
+
+      {typingUsers.length > 0 && (
+        <div className="text-xs text-gray-500 italic mb-2 h-4">
+          {typingUsers.length === 1
+            ? `${typingUsers[0]} is typing...`
+            : `${typingUsers.length} users are typing...`}
+        </div>
+      )}
 
       <div className="bg-gray-50 rounded p-4 h-40 overflow-y-auto border border-gray-100">
         <div className="flex justify-between items-center mb-2">
