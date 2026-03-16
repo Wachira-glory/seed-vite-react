@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- **Global Loading Progress Bar**: Implemented `nprogress` bound to TanStack Router state to show a loading bar during route transitions.
+- **Supabase Realtime Modules**: Added three new realtime architectures:
+  - **Broadcast**: Ephemeral messaging (used for new "Typing..." indicator).
+  - **Presence**: Tracks online users in a room.
+  - **CDC (Postgres Changes)**: Syncs database inserts, updates, and deletes in real-time.
+- **Remember Me Functionality**: Added persistent vs session storage toggling for Supabase Auth during login.
+- **Typing Indicator**: Built using the new Supabase Broadcast module.
+- **CRUD Operations on CDC**: Added ability to edit and delete realtime posts, which sync across all clients instantly.
+
+### Changed
+- **Auth Loading State**: Fixed the `SocialAuthButton` spinner getting stuck if a user cancels the Google OAuth flow and returns to the app.
+- **Realtime Architecture**: Refactored the generic WebSocket event bus pattern to rely on native Supabase Realtime hooks (`useBroadcast`, `useCdc`, `usePresence`) for better scalability.
+- **README**: Updated architecture documentation to emphasize the strict separation between `components/ui` (Shared) and `features/[name]/components` (Feature-specific).
+
+### Fixed
+- **Auth Persistence Error**: Handled a missing `setPersistence` function error on the Supabase client when attempting to log in.
+- **CSS Build Error**: Fixed Tailwind v4 build error related to `@apply` and `!important` in `nprogress` custom styles.
+- **CDC Race Condition**: Implemented "Subscribe-then-Fetch" pattern to prevent missed database events during initial component load.
