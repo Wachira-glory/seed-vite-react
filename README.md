@@ -4,6 +4,8 @@ This document defines the **standard architecture and conventions** for building
 
 > 💡 **For Architecture Decisions & Comparisons** (Why we didn't use Next.js or TanStack Start), please refer to **[STACK.md](./STACK.md)**.
 
+GitLab Pages: https://quikk-dev.gitlab.io/seed-vite-react/
+
 The stack is optimized for:
 
 * realtime systems

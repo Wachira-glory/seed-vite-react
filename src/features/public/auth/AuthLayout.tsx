@@ -1,5 +1,5 @@
 import { Outlet, Link } from '@tanstack/react-router'
-import { useAuthStore } from '../stores/authStore'
+import { useAuthStore } from './stores/authStore'
 import { ArrowLeft } from 'lucide-react'
 
 export function AuthLayout() {
