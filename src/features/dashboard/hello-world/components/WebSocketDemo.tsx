@@ -74,9 +74,9 @@ export function WebSocketDemo() {
 
       <div className="bg-gray-50 rounded p-4 h-40 overflow-y-auto border border-gray-100">
         <div className="flex justify-between items-center mb-2">
-          <p className="text-xs text-gray-500">Recent Messages (Echo Server):</p>
-          <span className="text-[10px] bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded border border-yellow-200">
-            Note: Only you see your messages (Echo)
+          <p className="text-xs text-gray-500">Recent Messages (Supabase Broadcast):</p>
+          <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded border border-blue-200">
+            Open in multiple tabs to see real-time broadcast!
           </span>
         </div>
         {received.length === 0 ? (

@@ -1,46 +1,83 @@
-import { useState, useEffect } from 'react'
-import { helloSocket } from '../services/helloSocket'
-import { on } from '@/realtime/eventBus'
+import { useState, useEffect, useRef } from 'react'
 import { useHelloStore } from '../stores/helloStore'
+import { supabase } from '@/services/supabase'
+import { RealtimeChannel } from '@supabase/supabase-js'
 
 export function useHelloSocket() {
   const [message, setMessage] = useState('')
   const [received, setReceived] = useState<string[]>([])
   
-  const { status, lastError } = useHelloStore()
-  const channel = 'hello'
+  const { status, lastError, setStatus, setError } = useHelloStore()
+  const channelRef = useRef<RealtimeChannel | null>(null)
+  const roomName = 'hello_world_room'
+
+  const connect = () => {
+    if (channelRef.current) return
+
+    setStatus('connecting')
+    setError(null)
+
+    // We are using the "Broadcast" strategy here.
+    const channel = supabase.channel(roomName, {
+      config: {
+        broadcast: { ack: false },
+      },
+    })
+
+    channel
+      .on('broadcast', { event: 'chat_message' }, (payload) => {
+        setReceived((prev) => [`Broadcast: ${payload.payload.message}`, ...prev].slice(0, 5))
+      })
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          setStatus('connected')
+        } else if (status === 'CLOSED') {
+          setStatus('disconnected')
+        } else if (status === 'CHANNEL_ERROR') {
+          setStatus('error')
+          setError('Supabase Realtime Channel Error')
+        }
+      })
+
+    channelRef.current = channel
+  }
+
+  const disconnect = () => {
+    if (channelRef.current) {
+      supabase.removeChannel(channelRef.current)
+      channelRef.current = null
+      setStatus('disconnected')
+    }
+  }
 
   useEffect(() => {
-    // Initialize connection
-    helloSocket.connect()
-
-    const unsubscribe = on(`${channel}.echo`, (payload: any) => {
-      setReceived((prev) => [`Echo: ${payload}`, ...prev].slice(0, 5))
-    })
-
-    const unsubscribeRaw = on(`${channel}.raw`, (payload: any) => {
-      // Handle raw messages if they don't match our structure
-      if (typeof payload === 'string' || typeof payload === 'number') {
-        setReceived((prev) => [`Raw: ${payload}`, ...prev].slice(0, 5))
-      }
-    })
+    // Auto-connect on mount
+    connect()
 
     return () => {
-      unsubscribe()
-      unsubscribeRaw()
+      disconnect()
     }
   }, [])
 
-  const sendMessage = (msg: string) => {
-    if (!msg) return
-    helloSocket.send('echo', msg)
+  const sendMessage = async (msg: string) => {
+    if (!msg || !channelRef.current || status !== 'connected') return
+
+    // Send the broadcast message to other clients
+    await channelRef.current.send({
+      type: 'broadcast',
+      event: 'chat_message',
+      payload: { message: msg },
+    })
+
+    // Optimistically update our own UI (Broadcast messages are not echoed back to the sender by default)
+    setReceived((prev) => [`You: ${msg}`, ...prev].slice(0, 5))
   }
 
   const toggleConnection = () => {
     if (status === 'connected' || status === 'connecting') {
-      helloSocket.disconnect()
+      disconnect()
     } else {
-      helloSocket.connect()
+      connect()
     }
   }
 

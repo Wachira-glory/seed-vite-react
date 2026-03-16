@@ -147,6 +147,37 @@ export class MockSupabaseClient {
       }
     }
   }
+
+  public channel(name: string, opts?: any) {
+    console.log(`[Mock Supabase] channel created: ${name}`, opts)
+    return {
+      on: (type: string, filter: any, callback: (payload: any) => void) => {
+        console.log(`[Mock Supabase] channel.on: ${type}`, filter)
+        return this.channel(name, opts)
+      },
+      subscribe: (callback?: (status: string) => void) => {
+        console.log(`[Mock Supabase] channel.subscribe`)
+        if (callback) {
+          setTimeout(() => callback('SUBSCRIBED'), 100)
+        }
+        return this.channel(name, opts)
+      },
+      send: async (payload: any) => {
+        console.log(`[Mock Supabase] channel.send`, payload)
+        return 'ok'
+      },
+      unsubscribe: async () => {
+        console.log(`[Mock Supabase] channel.unsubscribe`)
+      }
+    }
+  }
+
+  public removeChannel(channel: any) {
+    console.log(`[Mock Supabase] removeChannel`)
+    if (channel && channel.unsubscribe) {
+      channel.unsubscribe()
+    }
+  }
 }
 
 export const mockSupabase = new MockSupabaseClient() as any
