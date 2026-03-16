@@ -13,7 +13,7 @@ export function HomeLayout() {
             <div className="flex items-center">
               <Link to="/" className="flex items-center space-x-2">
                 <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
-                  NSE Marketplace
+                  Stack Demo
                 </span>
               </Link>
             </div>
@@ -58,7 +58,7 @@ export function HomeLayout() {
         <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-gray-500">
-              © {new Date().getFullYear()} NSE Marketplace. All rights reserved.
+              © {new Date().getFullYear()} Stack Demo. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="#" className="text-gray-400 hover:text-gray-500">

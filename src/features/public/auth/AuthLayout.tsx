@@ -19,7 +19,7 @@ export function AuthLayout() {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <h2 className="text-center text-3xl font-extrabold text-gray-900">
-          NSE Marketplace
+          Stack Demo
         </h2>
       </div>
 

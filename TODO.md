@@ -33,6 +33,12 @@ This file tracks recommended features and architectural improvements for the app
         - [x] Add Google Client ID/Secret to Supabase Auth Providers.
         - [x] Test Login/Signup flows with real Google account.
         - [ ] Configure Supabase Auth URL allowlist for deployed environments (Site URL + Additional Redirect URLs), including GitLab Pages.
+        - [ ] Configure Supabase Auth Session Settings (JWT Expiry, Refresh Token Validity) in Supabase Dashboard.
+        - [ ] Decide on Session Persistence strategy and update client config if needed.
+              - **localStorage** (default): Persists across browser restarts. User stays logged in until explicit logout.
+              - **sessionStorage**: Clears when the tab/window is closed.
+                  - *Note*: `sessionStorage` is specific to a single tab/window context. Opening a new tab (even for the same domain) starts a new, empty session. It does NOT share state between tabs.
+
 
 - [x] **Secure User Deletion (Self-Service)**
     - **Goal**: Allow users to delete their own account securely (required for fixing the OAuth loophole).
