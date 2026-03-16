@@ -1,0 +1,12 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tanstack-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4154" />
+      <stop offset="50%" stop-color="#FFD02B" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <path d="M250 50 L450 150 L450 350 L250 450 L50 350 L50 150 Z" fill="url(#tanstack-grad)" opacity="0.9"/>
+  <path d="M250 100 L380 180 L380 320 L250 400 L120 320 L120 180 Z" fill="white"/>
+  <path d="M250 150 L320 200 L320 300 L250 350 L180 300 L180 200 Z" fill="url(#tanstack-grad)"/>
+</svg>
