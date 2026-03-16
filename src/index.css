@@ -8,7 +8,7 @@
 
 /* nprogress custom style */
 #nprogress .bar {
-  @apply bg-blue-600 !important;
+  background: theme('colors.blue.600') !important;
   height: 3px !important;
 }
 

@@ -11,7 +11,7 @@ interface HelloState {
   incrementPersisted: () => void
   resetPersisted: () => void
   
-  // WebSocket State
+  // Broadcast State
   status: ConnectionStatus
   lastError: string | null
   setStatus: (status: ConnectionStatus) => void
@@ -28,7 +28,7 @@ export const useHelloStore = create<HelloState>()(
       incrementPersisted: () => set((state) => ({ persistedCount: state.persistedCount + 1 })),
       resetPersisted: () => set({ persistedCount: 0 }),
 
-      // WebSocket State
+      // Broadcast State
       status: 'disconnected',
       lastError: null,
       setStatus: (status) => set({ status }),

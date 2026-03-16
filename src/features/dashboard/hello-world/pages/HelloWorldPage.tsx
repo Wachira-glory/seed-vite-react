@@ -1,5 +1,8 @@
 import { ApiDemo } from '../components/ApiDemo'
-import { WebSocketDemo } from '../components/WebSocketDemo'
+import { EchoWebSocketDemo } from '../components/EchoWebSocketDemo'
+import { BroadcastDemo } from '../components/BroadcastDemo'
+import { PresenceDemo } from '../components/PresenceDemo'
+import { CdcDemo } from '../components/CdcDemo'
 import { ZustandEphemeralDemo, ZustandPersistedDemo } from '../components/ZustandDemo'
 import { ErrorBoundaryDemo } from '../components/ErrorBoundaryDemo'
 import { ModalDemo } from '../components/ModalDemo'
@@ -27,7 +30,7 @@ export default function HelloWorldPage() {
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
             <h2 className="text-xl font-bold text-gray-900">1. Server State (TanStack Query)</h2>
             <p className="mt-2 text-sm text-gray-600">
-              Fetches data from an API and caches it. The "Update" button modifies the cache directly (optimistic update), showing how we can mutate server state without refetching immediately.
+              Fetches data from an API and caches it. The "Update" button modifies the cache directly (optimistic update).
             </p>
           </div>
           <div className="p-6">
@@ -37,19 +40,55 @@ export default function HelloWorldPage() {
 
         <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">2. Realtime (WebSocket)</h2>
+            <h2 className="text-xl font-bold text-gray-900">2a. Realtime (Legacy Echo)</h2>
             <p className="mt-2 text-sm text-gray-600">
-              Connects to a WebSocket server. Messages are sent via the socket and received messages are dispatched through a global Event Bus, which components can subscribe to.
+              Connects to a public WebSocket echo server. Demonstrates raw WebSocket connection handling.
             </p>
           </div>
           <div className="p-6">
-            <WebSocketDemo />
+            <EchoWebSocketDemo />
           </div>
         </section>
 
         <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">3a. Ephemeral State</h2>
+            <h2 className="text-xl font-bold text-gray-900">2b. Realtime (Broadcast)</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Supabase Broadcast: Sends ephemeral messages to other connected clients without persisting to the database.
+            </p>
+          </div>
+          <div className="p-6">
+            <BroadcastDemo />
+          </div>
+        </section>
+
+        <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
+          <div className="p-6 border-b border-gray-100 bg-gray-50/50">
+            <h2 className="text-xl font-bold text-gray-900">2c. Realtime (Presence)</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Supabase Presence: Shows who is currently online in the "presence_room".
+            </p>
+          </div>
+          <div className="p-6">
+            <PresenceDemo />
+          </div>
+        </section>
+
+        <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
+          <div className="p-6 border-b border-gray-100 bg-gray-50/50">
+            <h2 className="text-xl font-bold text-gray-900">2d. Realtime (CDC)</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Supabase Postgres Changes: Listens to INSERT/UPDATE/DELETE events on `realtime_posts`.
+            </p>
+          </div>
+          <div className="p-6">
+            <CdcDemo />
+          </div>
+        </section>
+
+        <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
+          <div className="p-6 border-b border-gray-100 bg-gray-50/50">
+            <h2 className="text-xl font-bold text-gray-900">3. Ephemeral State</h2>
             <p className="mt-2 text-sm text-gray-600">
               Manages global client-side state. This counter persists across navigation but resets on refresh.
             </p>
@@ -61,7 +100,7 @@ export default function HelloWorldPage() {
 
         <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">3b. Persisted State</h2>
+            <h2 className="text-xl font-bold text-gray-900">4. Persisted State</h2>
             <p className="mt-2 text-sm text-gray-600">
               State synced with LocalStorage via middleware. Survives page refreshes.
             </p>
@@ -73,9 +112,9 @@ export default function HelloWorldPage() {
 
         <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">4. Error Handling</h2>
+            <h2 className="text-xl font-bold text-gray-900">5. Error Handling</h2>
             <p className="mt-2 text-sm text-gray-600">
-              Demonstrates the global Error Boundary. When a component throws a render error, it's caught at the root, preventing the whole app from crashing.
+              Demonstrates the global Error Boundary. When a component throws a render error, it's caught at the root.
             </p>
           </div>
           <div className="p-6">
@@ -85,9 +124,9 @@ export default function HelloWorldPage() {
 
         <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">5. Global Modal</h2>
+            <h2 className="text-xl font-bold text-gray-900">6. Global Modal</h2>
             <p className="mt-2 text-sm text-gray-600">
-              Demonstrates the global modal system. Using <code>useModal</code>, you can invoke dynamic dialogs from anywhere without local state.
+              Demonstrates the global modal system. Using <code>useModal</code>, you can invoke dynamic dialogs.
             </p>
           </div>
           <div className="p-6">

@@ -1,6 +1,6 @@
-import { useHelloSocket } from '../hooks/useHelloSocket'
+import { useBroadcast } from '../hooks/useBroadcast'
 
-export function WebSocketDemo() {
+export function BroadcastDemo() {
   const {
     message,
     setMessage,
@@ -9,7 +9,7 @@ export function WebSocketDemo() {
     lastError,
     sendMessage,
     toggleConnection
-  } = useHelloSocket()
+  } = useBroadcast()
 
   const handleSend = () => {
     sendMessage(message)

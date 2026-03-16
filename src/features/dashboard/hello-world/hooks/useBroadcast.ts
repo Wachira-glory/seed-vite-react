@@ -3,7 +3,7 @@ import { useHelloStore } from '../stores/helloStore'
 import { supabase } from '@/services/supabase'
 import { RealtimeChannel } from '@supabase/supabase-js'
 
-export function useHelloSocket() {
+export function useBroadcast() {
   const [message, setMessage] = useState('')
   const [received, setReceived] = useState<string[]>([])
   
