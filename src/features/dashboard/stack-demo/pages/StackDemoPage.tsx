@@ -8,11 +8,11 @@ import { ErrorBoundaryDemo } from '../components/ErrorBoundaryDemo'
 import { ModalDemo } from '../components/ModalDemo'
 import { SeoHead } from '@/components/ui/SeoHead'
 
-export default function HelloWorldPage() {
+export default function StackDemoPage() {
   return (
     <div className="p-8 max-w-7xl mx-auto">
       <SeoHead 
-        title="Hello World" 
+        title="Stack Demo" 
         description="Interactive demo of the frontend architecture components."
         keywords="react, architecture, demo, api, websocket, zustand"
       />

@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/Skeleton'
 
-export function HelloWorldSkeleton() {
+export function StackDemoSkeleton() {
   return (
     <div className="p-8 max-w-7xl mx-auto">
       {/* Header Skeleton */}

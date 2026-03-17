@@ -1,4 +1,4 @@
-import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRouter, createRoute, createRootRoute, Outlet, redirect } from '@tanstack/react-router'
 import { lazy } from 'react'
 import { DashboardLayout } from '@/features/dashboard/DashboardLayout'
 import { authGuard } from '@/features/public/auth/utils/authGuard'
@@ -45,27 +45,36 @@ const appRoute = createRoute({
 //   },
 // })
 
-const HelloWorldPage = lazy(
-  () => import('../features/dashboard/hello-world/pages/HelloWorldPage'),
+const StackDemoPage = lazy(
+  () => import('../features/dashboard/stack-demo/pages/StackDemoPage'),
 )
 
 // Protected Route Logic - Now child of appRoute
-const helloFeatureRoute = createRoute({
+const stackDemoFeatureRoute = createRoute({
   getParentRoute: () => appRoute,
-  path: 'hello-world',
+  path: 'stack-demo',
   beforeLoad: ({ location }) => authGuard({ location }),
   staticData: {
-    title: 'Hello World',
+    title: 'Stack Demo',
   },
 })
 
 // Feature Index Route
-const helloIndexRoute = createRoute({
-  getParentRoute: () => helloFeatureRoute,
+const stackDemoIndexRoute = createRoute({
+  getParentRoute: () => stackDemoFeatureRoute,
   path: '/',
-  component: () => <HelloWorldPage />,
+  component: () => <StackDemoPage />,
   staticData: {
     title: 'Dashboard',
+  },
+})
+
+const legacyHelloWorldRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: 'hello-world',
+  beforeLoad: async ({ location }) => {
+    await authGuard({ location })
+    throw redirect({ to: '/stack-demo' })
   },
 })
 
@@ -113,7 +122,7 @@ const loginRoute = createRoute({
   getParentRoute: () => authRoute,
   path: '/auth/login',
   component: () => <LoginPage />,
-  beforeLoad: () => guestGuard(), // Redirect to hello-world if already logged in
+  beforeLoad: () => guestGuard(), // Redirect to stack-demo if already logged in
   staticData: {
     title: 'Login',
   },
@@ -123,7 +132,7 @@ const signupRoute = createRoute({
   getParentRoute: () => authRoute,
   path: '/auth/signup',
   component: () => <SignupPage />,
-  beforeLoad: () => guestGuard(), // Redirect to hello-world if already logged in
+  beforeLoad: () => guestGuard(), // Redirect to stack-demo if already logged in
   staticData: {
     title: 'Sign Up',
   },
@@ -134,9 +143,10 @@ const routeTree = rootRoute.addChildren([
     indexRoute
   ]),
   appRoute.addChildren([
-    helloFeatureRoute.addChildren([
-      helloIndexRoute
+    stackDemoFeatureRoute.addChildren([
+      stackDemoIndexRoute
     ]),
+    legacyHelloWorldRoute,
   ]),
   authRoute.addChildren([
     loginRoute,

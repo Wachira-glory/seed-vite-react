@@ -87,7 +87,7 @@ export function UserAvatar() {
           
           <div className="py-1">
             <Link
-              to="/hello-world"
+              to="/stack-demo"
               className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
               onClick={() => setIsOpen(false)}
             >

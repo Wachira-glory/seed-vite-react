@@ -13,7 +13,7 @@ export async function guestGuard() {
   
   const { user } = useAuthStore.getState()
 
-  // If already logged in, redirect to hello-world or home
+  // If already logged in, redirect to stack-demo or home
   if (user) {
     // Exception: If we are on the login page and the user is new (Post-Login Check),
     // we want to allow the component to render so it can sign them out.
@@ -23,7 +23,7 @@ export async function guestGuard() {
     }
 
     throw redirect({
-      to: '/hello-world',
+      to: '/stack-demo',
     })
   }
 }

@@ -128,3 +128,27 @@ create policy "Allow authenticated delete access"
 
 -- Note: In a real app, restrict insert/update/delete to authenticated users or specific roles!
 ```
+
+## 6. Design
+
+- [ ] **Update Project** and README.md
+- [ ] **Deploy to CI/CD and update README with deployed link** Deploy the vanilla for CI/CD flows from the beginning
+- [ ] **Start Planning the application** and planning.dbml . This is your rough draft of everything before you separate teh Schema, Stories, UI and UX files
+- [ ] **Design DB Schema** and schema.dbml
+- [ ] **Design User Stories** and stories.md
+- [ ] **Design UI Structure of pages and elements** and ui.md
+- [ ] **Design UX Flows of the user** and ux.md
+
+## 7. Implementation Promt Engineering
+- [ ] **Start Implementing the application**
+    - [ ] **Implement the UI**
+        - [ ] **Create pages and components**
+        - [ ] **Style components using Tailwind CSS**
+    - [ ] **Implement the UX**
+        - [ ] **Define user flows**
+        - [ ] **Create navigation menus**
+        - [ ] **Implement form validation**
+    - [ ] **Integrate with Supabase**
+        - [ ] **Set up Supabase client**
+        - [ ] **Implement authentication flows**
+        - [ ] **Enable realtime features**

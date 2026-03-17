@@ -76,7 +76,7 @@ src
 │   │
 │   ├── dashboard           # Authenticated App Features
 │   │   ├── DashboardLayout.tsx # Dashboard Layout (Side/Top Nav)
-│   │   ├── hello-world     # Feature Module
+│   │   ├── stack-demo      # Feature Module
 │   │   │   ├── components
 │   │   │   ├── pages
 │   │   │   └── ...
@@ -130,11 +130,11 @@ The application uses three distinct layouts to serve different user contexts. La
     *   **Purpose**: Focus user attention on the authentication task.
 
 3.  **DashboardLayout** (`features/dashboard/DashboardLayout.tsx`):
-    *   **Context**: Authenticated application area (e.g., `/hello-world`).
+    *   **Context**: Authenticated application area (e.g., `/stack-demo`).
     *   **Structure**: Top navigation bar with User Avatar, Breadcrumbs, and feature-specific status indicators (e.g., WebSocket connection).
     *   **Purpose**: Main application interface for logged-in users.
 
-**Pattern**: Layouts are placed at the root of a feature group (e.g., `features/dashboard/`) so that all sub-features (e.g., `features/dashboard/hello-world/`) share that common structure via the router.
+**Pattern**: Layouts are placed at the root of a feature group (e.g., `features/dashboard/`) so that all sub-features (e.g., `features/dashboard/stack-demo/`) share that common structure via the router.
 
 ---
 
@@ -174,7 +174,7 @@ Routes that should NOT be accessible to logged-in users (like Login/Signup) use 
 import { guestGuard } from '@/features/auth/utils/guestGuard'
 
 const loginRoute = createRoute({
-  beforeLoad: () => guestGuard() // Redirects to /hello-world if logged in
+  beforeLoad: () => guestGuard() // Redirects to /stack-demo if logged in
 })
 ```
 

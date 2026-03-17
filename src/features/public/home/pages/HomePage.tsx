@@ -35,10 +35,10 @@ export default function HomePage() {
             </p>
           </div>
           <Link
-            to="/hello-world"
+            to="/stack-demo"
             className="whitespace-nowrap px-8 py-3 bg-white text-blue-700 font-bold rounded-lg shadow-md hover:bg-blue-50 transition-colors"
           >
-            Go to Hello World &rarr;
+            Go to Stack Demo &rarr;
           </Link>
         </div>
       </div>

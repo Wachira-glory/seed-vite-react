@@ -22,7 +22,7 @@ export function HomeLayout() {
               {user ? (
                 <>
                   <Link
-                    to="/hello-world"
+                    to="/stack-demo"
                     className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
                   >
                     Dashboard

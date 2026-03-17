@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Auth Loading State**: Fixed the `SocialAuthButton` spinner getting stuck if a user cancels the Google OAuth flow and returns to the app.
 - **Realtime Architecture**: Refactored the generic WebSocket event bus pattern to rely on native Supabase Realtime hooks (`useBroadcast`, `useCdc`, `usePresence`) for better scalability.
 - **README**: Updated architecture documentation to emphasize the strict separation between `components/ui` (Shared) and `features/[name]/components` (Feature-specific).
+- **Stack Demo Rename**: Renamed the Hello World feature to Stack Demo, moved the feature folder, and changed the route to `/stack-demo` (with `/hello-world` redirect kept for compatibility).
 
 ### Fixed
 - **Auth Persistence Error**: Handled a missing `setPersistence` function error on the Supabase client when attempting to log in.

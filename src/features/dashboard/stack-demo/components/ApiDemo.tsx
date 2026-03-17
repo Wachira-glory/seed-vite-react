@@ -6,7 +6,7 @@ export function ApiDemo() {
   const [updating, setUpdating] = useState(false)
 
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: ['hello-world'],
+    queryKey: ['stack-demo'],
     queryFn: async () => {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 800))
@@ -21,7 +21,7 @@ export function ApiDemo() {
     await new Promise(resolve => setTimeout(resolve, 500))
     
     // Optimistically update cache
-    queryClient.setQueryData(['hello-world'], (old: any) => ({
+    queryClient.setQueryData(['stack-demo'], (old: any) => ({
       ...old,
       message: 'Optimistically Updated!',
       timestamp: new Date().toISOString()

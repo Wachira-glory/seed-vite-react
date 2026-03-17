@@ -11,7 +11,7 @@ interface SeoHeadProps {
 
 export function SeoHead({
   title,
-  description = 'Hello World - Realtime Financial Dashboard',
+  description = 'Stack Demo - Realtime Frontend Architecture',
   keywords = 'finance, nse, stock market, realtime, dashboard',
   image = '/assets/vite.svg', // Default image
   url = typeof window !== 'undefined' ? window.location.href : '',
