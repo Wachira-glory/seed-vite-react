@@ -16,19 +16,19 @@ export function HomeLayout() {
                   Stack Demo
                 </span>
               </Link>
+              {user && (
+                <Link
+                  to="/stack-demo"
+                  className="ml-6 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
+                >
+                  Dashboard
+                </Link>
+              )}
             </div>
 
             <nav className="flex items-center space-x-6">
               {user ? (
-                <>
-                  <Link
-                    to="/stack-demo"
-                    className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    Dashboard
-                  </Link>
-                  <UserAvatar />
-                </>
+                <UserAvatar />
               ) : (
                 <>
                   <Link

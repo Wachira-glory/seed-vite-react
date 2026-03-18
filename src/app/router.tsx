@@ -1,25 +1,16 @@
-import { createRouter, createRoute, createRootRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createRouter, createRoute, createRootRoute, redirect } from '@tanstack/react-router'
 import { lazy } from 'react'
 import { DashboardLayout } from '@/features/dashboard/DashboardLayout'
 import { authGuard } from '@/features/public/auth/utils/authGuard'
 import { guestGuard } from '@/features/public/auth/utils/guestGuard'
 import { NotFoundPage } from '@/components/ui/NotFoundPage'
 import { ErrorFallback } from '@/components/ui/ErrorFallback'
-import { FlashContainer } from '@/components/ui/FlashContainer'
-import { Modal } from '@/components/ui/Modal'
-import { ProgressBar } from '@/components/ui/ProgressBar'
+import { RootRoute } from '@/components/global/RootRoute'
 
 import { useAuthStore } from '@/features/public/auth/stores/authStore'
 
 const rootRoute = createRootRoute({
-  component: () => (
-    <>
-      <ProgressBar />
-      <FlashContainer />
-      <Modal />
-      <Outlet />
-    </>
-  ),
+  component: RootRoute,
   notFoundComponent: NotFoundPage, // Catch-all for 404s
   errorComponent: ({ error, reset }) => <ErrorFallback error={error} resetErrorBoundary={reset} />,
 })

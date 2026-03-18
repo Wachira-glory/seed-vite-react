@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Realtime Architecture**: Refactored the generic WebSocket event bus pattern to rely on native Supabase Realtime hooks (`useBroadcast`, `useCdc`, `usePresence`) for better scalability.
 - **README**: Updated architecture documentation to emphasize the strict separation between `components/ui` (Shared) and `features/[name]/components` (Feature-specific).
 - **Stack Demo Rename**: Renamed the Hello World feature to Stack Demo, moved the feature folder, and changed the route to `/stack-demo` (with `/hello-world` redirect kept for compatibility).
+- **Dashboard Status UI**: Moved global count and socket status out of the navbar into a fixed bottom-right status widget.
+- **Global Status Widget**: Rendered the bottom-right status widget at the root level so it appears on all pages (Home/Auth/Dashboard).
+- **Home Header Nav**: Moved the Dashboard link next to the logo (left side) and kept the avatar on the right.
+- **Router Root Component**: Moved the root route UI shell (progress bar, flash container, modal, global status widget) into a shared `RootRoute` component.
 
 ### Fixed
 - **Auth Persistence Error**: Handled a missing `setPersistence` function error on the Supabase client when attempting to log in.
