@@ -1,12 +1,17 @@
 import { authService } from '../services/authService'
 import { useState } from 'react'
+import { setPostAuthRedirect } from '../utils/postAuthRedirect'
 
 export function SocialAuthButton({ mode = 'login' }: { mode?: 'login' | 'signup' }) {
   const [isLoading, setIsLoading] = useState(false)
 
   const handleGoogleLogin = async () => {
     setIsLoading(true)
-    const { error } = await authService.signInWithGoogle(mode)
+    const params = new URLSearchParams(window.location.search)
+    const redirectTo = params.get('redirect')
+    if (redirectTo) setPostAuthRedirect(redirectTo)
+
+    const { error } = await authService.signInWithGoogle(mode, redirectTo || undefined)
     
     // Note: We don't navigate manually here anymore for the real flow.
     // Supabase signInWithOAuth redirects the entire page to Google.

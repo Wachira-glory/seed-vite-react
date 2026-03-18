@@ -60,19 +60,24 @@ export const authService = {
   },
 
   // Sign in with Google (OAuth)
-  async signInWithGoogle(mode: 'login' | 'signup' = 'login') {
+  async signInWithGoogle(mode: 'login' | 'signup' = 'login', redirectTo?: string) {
     useAuthStore.getState().setError(null)
     
     // Store intent in sessionStorage as a fallback since redirect URLs can be unreliable
     // or stripped by some OAuth providers/browsers
     sessionStorage.setItem('auth_intent', mode)
+    if (redirectTo) {
+      sessionStorage.setItem('post_auth_redirect', redirectTo)
+    }
+
+    const redirectParam = redirectTo ? `&redirect=${encodeURIComponent(redirectTo)}` : ''
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         // Redirect back to the page the user initiated the auth from
         // We append intent so we can check it on the client side after redirect
-        redirectTo: `${window.location.origin}/auth/${mode}?intent=${mode}`,
+        redirectTo: `${window.location.origin}/auth/${mode}?intent=${mode}${redirectParam}`,
         queryParams: {
           access_type: 'offline',
           prompt: mode === 'signup' ? 'consent' : 'select_account',

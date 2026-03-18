@@ -1,6 +1,7 @@
 import { redirect } from '@tanstack/react-router'
 import { useAuthStore } from '../stores/authStore'
 import { useUiStore } from '@/stores/uiStore'
+import { authService } from '../services/authService'
 
 /**
  * Reusable route guard that checks if the user is authenticated.
@@ -8,6 +9,8 @@ import { useUiStore } from '@/stores/uiStore'
  *   beforeLoad: ({ location }) => authGuard({ location })
  */
 export async function authGuard({ location }: { location: { href: string } }) {
+  await authService.ensureInitialized()
+
   const { user, isLoading } = useAuthStore.getState()
   
   // If not logged in, redirect to login page with return URL

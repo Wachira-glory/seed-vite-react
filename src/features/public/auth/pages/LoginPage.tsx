@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
 import { authService } from '../services/authService'
+import { getPostAuthRedirect } from '../utils/postAuthRedirect'
 
 export function LoginPage() {
   const { user, error: storeError, setError } = useAuthStore()
@@ -41,7 +42,7 @@ export function LoginPage() {
         }
       }
 
-      navigate({ to: '/' })
+      navigate({ to: getPostAuthRedirect() })
     }
   }, [user, navigate, setError])
 

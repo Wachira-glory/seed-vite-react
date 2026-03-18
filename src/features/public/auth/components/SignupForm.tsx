@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Eye, EyeOff } from 'lucide-react'
+import { getPostAuthRedirect } from '../utils/postAuthRedirect'
 
 const signupSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -30,11 +31,16 @@ export function SignupForm() {
   const onSubmit = async (data: SignupFormData) => {
     setLoading(true)
 
-    const { error } = await authService.signUp(data.email, data.password)
+    const { data: result, error } = await authService.signUp(data.email, data.password)
     
     if (!error) {
-      // Navigate to login page or confirm email page
-      navigate({ to: '/auth/login' })
+      if (result.session) {
+        navigate({ to: getPostAuthRedirect() })
+      } else {
+        const params = new URLSearchParams(window.location.search)
+        const redirectTo = params.get('redirect')
+        navigate({ to: '/auth/login', search: redirectTo ? { redirect: redirectTo } : undefined })
+      }
     }
     setLoading(false)
   }

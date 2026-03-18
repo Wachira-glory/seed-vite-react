@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Eye, EyeOff } from 'lucide-react'
+import { getPostAuthRedirect } from '../utils/postAuthRedirect'
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -37,8 +38,7 @@ export function LoginForm() {
     const { error } = await authService.signIn(data.email, data.password, data.rememberMe)
     
     if (!error) {
-      // Navigate to home page after successful login
-      navigate({ to: '/' })
+      navigate({ to: getPostAuthRedirect() })
     }
     setLoading(false)
   }

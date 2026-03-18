@@ -2,6 +2,7 @@ import { SignupForm } from '../components/SignupForm'
 import { useAuthStore } from '../stores/authStore'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { getPostAuthRedirect } from '../utils/postAuthRedirect'
 
 export function SignupPage() {
   const { user, error: storeError, setError } = useAuthStore()
@@ -9,7 +10,7 @@ export function SignupPage() {
 
   useEffect(() => {
     if (user) {
-      navigate({ to: '/' })
+      navigate({ to: getPostAuthRedirect() })
     }
   }, [user, navigate])
 
