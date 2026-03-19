@@ -108,24 +108,29 @@ create table if not exists public.realtime_posts (
 -- 2. Enable Realtime for the table
 alter publication supabase_realtime add table public.realtime_posts;
 
--- 3. Enable Row Level Security (RLS)
+-- 3. Grant table + sequence privileges
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.realtime_posts to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
+-- 4. Enable Row Level Security (RLS)
 alter table public.realtime_posts enable row level security;
 
--- 4. Create Policy to allow authenticated users to read
+-- 5. Create Policy to allow authenticated users to read
 create policy "Allow authenticated read access"
   on public.realtime_posts
   for select
   to authenticated
   using (true);
 
--- 5. Create Policy to allow authenticated users to insert
+-- 6. Create Policy to allow authenticated users to insert
 create policy "Allow authenticated insert access"
   on public.realtime_posts
   for insert
   to authenticated
   with check (true);
 
--- 6. Create Policy to allow authenticated users to update
+-- 7. Create Policy to allow authenticated users to update
 create policy "Allow authenticated update access"
   on public.realtime_posts
   for update
@@ -133,7 +138,7 @@ create policy "Allow authenticated update access"
   using (true)
   with check (true);
 
--- 7. Create Policy to allow authenticated users to delete
+-- 8. Create Policy to allow authenticated users to delete
 create policy "Allow authenticated delete access"
   on public.realtime_posts
   for delete
@@ -166,4 +171,3 @@ create policy "Allow authenticated delete access"
         - [ ] **Set up Supabase**
         - [ ] **Set up Supabase Project and CI/CD**
         - [ ] **Push to deploy and migrate**
-

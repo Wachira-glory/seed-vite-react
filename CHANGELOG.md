@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Dev Server Host**: `npm run dev` binds to `0.0.0.0` by default.
+- **Docs**: Updated Supabase realtime_posts setup SQL to include required GRANTs (fixes "permission denied" errors).
 
 ### Fixed
 - 
