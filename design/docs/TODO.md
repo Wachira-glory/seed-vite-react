@@ -14,21 +14,35 @@ This file tracks recommended features and architectural improvements for the app
     - **Goal**: Set up Playwright or Cypress.
     - **Why**: To test critical user flows (Login -> Dashboard -> Logout) in a real browser environment.
 
-- [ ] **Real Backend Integration Testing**
-    - **Goal**: Validate Supabase Auth and Realtime WebSockets against a live/staging environment.
-    - **Why**: To ensure the application works correctly without mocks (verify `VITE_USE_MOCK_API=false`).
-    - **Tasks**:
-        - [ ] Verify Supabase Auth (Login/Signup/Logout/OAuth) with real credentials.
-        - [ ] Verify Realtime WebSocket connection and event processing with a real server.
+- [x] **Cloud account Setup**
+    - **Goal**: Set up and document the cloud accounts (Google, Resend, Supabase) for the project.
+    - [x] Update CLOUD.md with account details.
 
 - [x] **Google OAuth Setup**
     - **Goal**: Configure Google OAuth in Google Cloud Console and Supabase Dashboard.
     - **Tasks**:
         - [x] Create Google Cloud Project & OAuth Client ID.
-        - [x] Add Supabase Callback URL to Google Console.
+        - [ ] Get the supabase callback URL from the Supabase Dashboard. Authentication > Providers - Google. https://[project-ref].supabase.co/auth/v1/callback
+        - [x] Add Supabase Callback URL to Google Console. [Auth CLients](https://console.cloud.google.com/auth/clients?authuser=1). Update the Authorised Redirect URL.
         - [x] Add Google Client ID/Secret to Supabase Auth Providers.
         - [x] Test Login/Signup flows with real Google account.
-        - [ ] Configure Supabase Auth URL allowlist for deployed environments (Site URL + Additional Redirect URLs), including GitLab Pages.
+        - [ ] Configure Supabase Auth URL allowlist for deployed environments (Site URL + Additional Redirect URLs)
+          - [ ] http://updateSupabaseDefaultSiteUrl:3000 (site URL so you can know and update with prod)
+          - [ ] http://localhost:*/** (local dev)
+          - [ ] https://*.github.io/** (github pages)
+          - [ ] https://*.vercel.app/** (vercel)
+          - [ ] https://*.netlify.app/** (netlify)
+          - [ ] https://*.web.app/** (firebase hosting)
+          - [ ] https://*.firebaseapp.com/** (firebase hosting alt domain)
+          - [ ] https://*.gitlab.io/** (gitlab pages)
+          - [ ] https://*.pages.dev/** (cloudflare pages)
+          - [ ] https://*.amplifyapp.com/** (aws amplify)
+          - [ ] https://*.onrender.com/** (render)
+          - [ ] https://*.up.railway.app/** (railway)
+          - [ ] https://*.fly.dev/** (fly.io)
+          - [ ] https://*.herokuapp.com/** (heroku)
+          - [ ] https://*.ondigitalocean.app/** (digitalocean app platform)
+          - [ ] https://*.surge.sh/** (surge)
         - [ ] Configure Supabase Auth Session Settings (JWT Expiry, Refresh Token Validity) in Supabase Dashboard.
         - [ ] Decide on Session Persistence strategy and update client config if needed.
               - **localStorage** (default): Persists across browser restarts. User stays logged in until explicit logout.
@@ -131,7 +145,7 @@ create policy "Allow authenticated delete access"
 
 ## 6. Design
 
-- [ ] **Update Project** and README.md
+- [ ] **Update Project** with your own project details README.md from README.example.md
 - [ ] **Deploy to CI/CD and update README with deployed link** Deploy the vanilla for CI/CD flows from the beginning
 - [ ] **Start Planning the application** and planning.dbml . This is your rough draft of everything before you separate teh Schema, Stories, UI and UX files
 - [ ] **Design DB Schema** and schema.dbml
@@ -139,16 +153,17 @@ create policy "Allow authenticated delete access"
 - [ ] **Design UI Structure of pages and elements** and ui.md
 - [ ] **Design UX Flows of the user** and ux.md
 
-## 7. Implementation Promt Engineering
+## 7. Implementation Prompt Engineering
 - [ ] **Start Implementing the application**
     - [ ] **Implement the UI**
-        - [ ] **Create pages and components**
-        - [ ] **Style components using Tailwind CSS**
+        - [ ] **Create pages and components** focus on flow and pages and sections, public, private etc
+        - [ ] **Style components using Tailwind CSS** 
     - [ ] **Implement the UX**
-        - [ ] **Define user flows**
+        - [ ] **Define user flows** focus on user transitions through the application
         - [ ] **Create navigation menus**
         - [ ] **Implement form validation**
-    - [ ] **Integrate with Supabase**
-        - [ ] **Set up Supabase client**
-        - [ ] **Implement authentication flows**
-        - [ ] **Enable realtime features**
+    - [ ] **Implement the DB/Backend**
+        - [ ] **Set up Supabase**
+        - [ ] **Set up Supabase Project and CI/CD**
+        - [ ] **Push to deploy and migrate**
+

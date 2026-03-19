@@ -5,7 +5,6 @@ import { PresenceDemo } from '../components/PresenceDemo'
 import { CdcDemo } from '../components/CdcDemo'
 import { ZustandEphemeralDemo, ZustandPersistedDemo } from '../components/ZustandDemo'
 import { ErrorBoundaryDemo } from '../components/ErrorBoundaryDemo'
-import { ModalDemo } from '../components/ModalDemo'
 import { SeoHead } from '@/components/ui/SeoHead'
 
 export default function StackDemoPage() {
@@ -119,18 +118,6 @@ export default function StackDemoPage() {
           </div>
           <div className="p-6">
             <ErrorBoundaryDemo />
-          </div>
-        </section>
-
-        <section className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden h-full">
-          <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-900">6. Global Modal</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              Demonstrates the global modal system. Using <code>useModal</code>, you can invoke dynamic dialogs.
-            </p>
-          </div>
-          <div className="p-6">
-            <ModalDemo />
           </div>
         </section>
       </div>

@@ -1,5 +1,4 @@
 import { useModal } from '@/hooks/useModal'
-import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -49,7 +48,6 @@ export function ModalDemo() {
   const handleOpenRichModal = () => {
     openModal({
       size: 'md',
-      // No default title, we'll build a custom header
       content: (
         <div className="text-center">
           <div className="bg-gradient-to-r from-purple-500 to-indigo-600 h-32 rounded-t-lg -mt-6 -mx-6 mb-6 flex items-center justify-center">
@@ -57,12 +55,12 @@ export function ModalDemo() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
           </div>
-          
+
           <h3 className="text-2xl font-bold text-gray-900 mb-2">Unlock Pro Features</h3>
           <p className="text-gray-500 mb-6">
             Get access to advanced analytics, unlimited projects, and priority support.
           </p>
-          
+
           <div className="space-y-3">
             <div className="flex items-center p-3 bg-purple-50 rounded-lg">
               <span className="text-purple-600 mr-3">✓</span>
@@ -89,7 +87,7 @@ export function ModalDemo() {
   const handleOpenForcedModal = () => {
     openModal({
       title: 'Important Action Required',
-      closeOnOverlayClick: false, // User must interact with buttons
+      closeOnOverlayClick: false,
       content: (
         <div>
           <p className="text-gray-600 mb-4">
@@ -121,8 +119,7 @@ export function ModalDemo() {
 
   return (
     <div>
-      
-      <div className="grid grid-cols-2 gap-3 mt-auto">
+      <div className="grid grid-cols-2 gap-3">
         <button
           onClick={handleOpenSimpleModal}
           className="col-span-1 py-2 px-4 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg text-sm font-medium transition-colors"

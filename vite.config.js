@@ -9,8 +9,13 @@ const ReactCompilerConfig = { /* ... */ };
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const enableReactCompiler = env.VITE_REACT_COMPILER === 'true';
+  const enableDevRoutes = env.VITE_ENABLE_DEV_ROUTES === 'true'
+    || (mode === 'development' && env.VITE_ENABLE_DEV_ROUTES !== 'false');
 
   return {
+    define: {
+      __ENABLE_DEV_ROUTES__: JSON.stringify(enableDevRoutes),
+    },
     plugins: [
       react({
         babel: {

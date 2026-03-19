@@ -2,6 +2,9 @@ image: node:latest
 
 pages:
   stage: deploy
+  variables:
+    VITE_REACT_COMPILER: "true"
+    VITE_ENABLE_DEV_ROUTES: "true"
   script:
     - npm ci
     - export BASE_URL="$(node -p 'new URL(process.env.CI_PAGES_URL).pathname.replace(/\/$/, "") + "/"')"

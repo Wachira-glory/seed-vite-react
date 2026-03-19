@@ -11,15 +11,15 @@ export function NotFoundPage() {
             Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.
           </p>
         </div>
-        
+
         <Link
           to="/"
           className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
         >
-          <svg 
-            className="-ml-1 mr-3 h-5 w-5" 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 20 20" 
+          <svg
+            className="-ml-1 mr-3 h-5 w-5"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
             fill="currentColor"
           >
             <path fillRule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clipRule="evenodd" />

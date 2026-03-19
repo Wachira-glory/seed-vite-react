@@ -2,11 +2,7 @@
 
 This document defines the **standard architecture and conventions** for building the frontend application. It is intended for **developers and AI coding agents** to understand how the system should be structured and implemented.
 
-> 💡 **For Architecture Decisions & Comparisons** (Why we didn't use Next.js or TanStack Start), please refer to **[STACK.md](./STACK.md)**.
-
-GitLab Pages: 
-  - https://quikk-dev.gitlab.io/seed-vite-react/
-  - https://seed-vite-react-01bb26.gitlab.io/
+> 💡 **For Architecture Decisions & Comparisons** (Why we didn't use Next.js or TanStack Start), please refer to **[STACK.md](./design/docs/STACK.md)**.
 
 The stack is optimized for:
 
@@ -56,10 +52,16 @@ Located in `src/components/ui/`. Managed via `uiStore`.
 public
 ├── assets                  # Static files (images, svgs) - Served at /assets/
 src
+├── _dev                    # Internal-only pages (storybook, UI kit). Omitted from prod by default.
+│   ├── devRoutes.tsx       # Dev-only route tree (conditionally composed in router.tsx)
+│   └── storybook/          # Internal storybook pages
 ├── app
 │   ├── router.tsx          # Central route orchestrator (disable features here)
 │   ├── providers.tsx       # Global React context providers
 │
+├── components
+│   ├── global              # App-level shells (RootRoute, etc.)
+│   └── ui                  # Shared, reusable UI building blocks (Modal, Loader, etc.)
 ├── features                # Feature-first modules
 │   ├── public              # Public-facing features
 │   │   ├── auth            # Authentication (Login/Signup)
@@ -68,31 +70,23 @@ src
 │   │   │   ├── services    # Auth Service
 │   │   │   ├── stores      # Auth Store
 │   │   │   ├── utils       # Guards
-│   │   │   └── AuthLayout.tsx # Auth Layout (No Nav)
+│   │   │   └── AuthLayout.tsx      # Auth Layout (No Nav)
+│   │   │   └── AuthLayoutRoutes.tsx # Routes paired with AuthLayout
 │   │   │
 │   │   ├── home            # Landing Page
 │   │   │   ├── pages       # HomePage
-│   │   │   └── HomeLayout.tsx # Marketing Layout
+│   │   │   └── HomeLayout.tsx       # Marketing Layout
+│   │   │   └── HomeLayoutRoutes.tsx # Routes paired with HomeLayout
+│   │   ├── not-found       # Not Found (404)
+│   │   │   └── pages/NotFoundPage.tsx
 │   │
 │   ├── dashboard           # Authenticated App Features
-│   │   ├── DashboardLayout.tsx # Dashboard Layout (Side/Top Nav)
+│   │   ├── DashboardLayout.tsx       # Dashboard Layout (Side/Top Nav)
+│   │   ├── DashboardLayoutRoutes.tsx # Routes paired with DashboardLayout
 │   │   ├── stack-demo      # Feature Module
 │   │   │   ├── components
 │   │   │   ├── pages
 │   │   │   └── ...
-│
-├── components              # Truly generic, shared UI
-│   └── ui                  # Reusable atoms (Button, Input, Modal)
-│       ├── Breadcrumbs.tsx
-│       ├── ErrorFallback.tsx
-│       ├── FlashContainer.tsx
-│       ├── Loader.tsx
-│       ├── Modal.tsx
-│       ├── NotFoundPage.tsx
-│       ├── SeoHead.tsx
-│       ├── Skeleton.tsx
-│       ├── Skeleton.test.tsx # Co-located test file
-│       └── SvgIcon.tsx
 │
 ├── realtime                # Core realtime infrastructure
 │   ├── websocket.ts        # Generic WebSocketClient class
@@ -131,7 +125,7 @@ The application uses three distinct layouts to serve different user contexts. La
 
 3.  **DashboardLayout** (`features/dashboard/DashboardLayout.tsx`):
     *   **Context**: Authenticated application area (e.g., `/stack-demo`).
-    *   **Structure**: Top navigation bar with User Avatar, Breadcrumbs, and feature-specific status indicators (e.g., WebSocket connection).
+    *   **Structure**: Top navigation bar with User Avatar and Breadcrumbs. Global status widget is rendered at root (bottom-right).
     *   **Purpose**: Main application interface for logged-in users.
 
 **Pattern**: Layouts are placed at the root of a feature group (e.g., `features/dashboard/`) so that all sub-features (e.g., `features/dashboard/stack-demo/`) share that common structure via the router.
@@ -151,12 +145,22 @@ The application uses three distinct layouts to serve different user contexts. La
 The application uses **TanStack Router** for routing.
 Routes should be **lazy loaded** to reduce bundle size.
 
+### Route Modules
+
+Routes are paired with layouts and composed in `src/app/router.tsx`:
+
+*   `HomeLayoutRoutes.tsx` pairs with `HomeLayout.tsx`
+*   `AuthLayoutRoutes.tsx` pairs with `AuthLayout.tsx`
+*   `DashboardLayoutRoutes.tsx` pairs with `DashboardLayout.tsx`
+
+If a feature does not have its own layout, its routes live in the nearest parent layout routes file (e.g. `stack-demo` routes live under `DashboardLayoutRoutes.tsx`).
+
 ### Protected Routes (Auth Guard)
 
 Routes can be protected using the reusable `authGuard` utility.
 
 ```tsx
-import { authGuard } from '@/features/auth/utils/authGuard'
+import { authGuard } from '@/features/public/auth/utils/authGuard'
 
 const protectedRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -177,6 +181,38 @@ const loginRoute = createRoute({
   beforeLoad: () => guestGuard() // Redirects to /stack-demo if logged in
 })
 ```
+
+---
+
+# Dev Routes (`src/_dev/`)
+
+Internal development pages (like `/storybook`) live under `src/_dev/` and are wired through a separate dev-only route tree.
+
+*   **Default behavior**: Enabled in local dev, omitted from production builds.
+*   **Route prefix**: `/storybook`
+*   **Why**: Keep internal UI-kit/demo pages out of production artifacts by default.
+
+### Enable Dev Routes in Staging/Production
+
+Dev routes are gated at build time via a compile-time flag. To include them in a non-dev environment (e.g. staging), set:
+
+```bash
+VITE_ENABLE_DEV_ROUTES=true
+```
+
+To force-disable them even in dev:
+
+```bash
+VITE_ENABLE_DEV_ROUTES=false
+```
+
+Then build using a non-dev mode (example: staging):
+
+```bash
+npm run build -- --mode staging
+```
+
+Important: because this is a build-time flag, you must rebuild to enable/disable dev routes.
 
 ---
 
@@ -247,6 +283,12 @@ A legacy `WebSocketClient` and `EventBus` are still available in `src/realtime/`
 Zustand manages **client-side state** and **realtime entity updates**. Stores should be scoped to their feature unless they are truly global (like Auth or User Settings).
 
 Location: `src/features/[feature-name]/stores/`
+
+Persistence rules:
+*   **Zustand (default)**: resets on refresh.
+*   **Zustand persist (localStorage)**: preferences only; persist minimal fields; never tokens/secrets.
+*   **sessionStorage**: tab-lifetime flows (e.g., post-auth redirect); clear after use.
+*   **Supabase**: owns auth token persistence; do not store tokens manually.
 
 ---
 
