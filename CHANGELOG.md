@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 
 
 ### Changed
-- 
+- **Dev Server Host**: `npm run dev` binds to `0.0.0.0` by default.
 
 ### Fixed
 - 
