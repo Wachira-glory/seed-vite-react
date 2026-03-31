@@ -5,7 +5,8 @@ import { RootRoute } from '@/components/global/RootRoute'
 import { createDevRootChild } from '../_dev/devRoutes'
 import { createHomeLayoutRoutes } from '@/features/public/home/HomeLayoutRoutes'
 import { createAuthLayoutRoutes } from '@/features/public/auth/AuthLayoutRoutes'
-import { createDashboardLayoutRoutes } from '@/features/dashboard/DashboardLayoutRoutes'
+import { createDashboardChildren, createDashboardLayoutRoute } from '@/features/dashboard/DashboardLayoutRoutes'
+import { createSettingsLayoutRoutes } from '@/features/settings/SettingsLayoutRoutes'
 
 import { useAuthStore } from '@/features/public/auth/stores/authStore'
 
@@ -15,11 +16,16 @@ const rootRoute = createRootRoute({
   errorComponent: ({ error, reset }) => <ErrorFallback error={error} resetErrorBoundary={reset} />,
 })
 
+const dashboardLayoutRoute = createDashboardLayoutRoute({ rootRoute })
+
 const routeTree = rootRoute.addChildren([
   createHomeLayoutRoutes({ rootRoute }),
   createAuthLayoutRoutes({ rootRoute }),
   ...(__ENABLE_DEV_ROUTES__ ? [createDevRootChild({ rootRoute })] : []),
-  createDashboardLayoutRoutes({ rootRoute }),
+  dashboardLayoutRoute.addChildren([
+    ...createDashboardChildren({ appRoute: dashboardLayoutRoute }),
+  ]),
+  createSettingsLayoutRoutes({ rootRoute }),
 ])
 
 export function createAppRouter() {

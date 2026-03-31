@@ -8,11 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- 
+- **Settings (Private)**: Added guarded settings routes with `setting-home` and `payment-channels` pages.
 
 ### Changed
 - **Dev Server Host**: `npm run dev` binds to `0.0.0.0` by default.
 - **Docs**: Updated Supabase realtime_posts setup SQL to include required GRANTs (fixes "permission denied" errors).
+- **User Menu**: Added Settings link to the user avatar dropdown.
+- **Routes**: Settings routes are composed at the app router level (not inside dashboard routes).
+- **Routes**: Settings uses its own layout route at the root level (not nested under `DashboardLayout`).
+- **Settings Layout**: Added a simple back-to-dashboard nav.
+- **Docs**: Documented that Realtime is enabled for Unda `payments` table only.
 
 ### Fixed
 - 

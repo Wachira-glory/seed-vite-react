@@ -7,13 +7,15 @@ const StackDemoPage = lazy(
   () => import('./stack-demo/pages/StackDemoPage'),
 )
 
-export function createDashboardLayoutRoutes({ rootRoute }: { rootRoute: AnyRoute }) {
-  const appRoute = createRoute({
+export function createDashboardLayoutRoute({ rootRoute }: { rootRoute: AnyRoute }) {
+  return createRoute({
     getParentRoute: () => rootRoute,
     id: 'app',
     component: DashboardLayout,
   })
+}
 
+export function createDashboardChildren({ appRoute }: { appRoute: AnyRoute }) {
   const stackDemoFeatureRoute = createRoute({
     getParentRoute: () => appRoute,
     path: 'stack-demo',
@@ -32,7 +34,12 @@ export function createDashboardLayoutRoutes({ rootRoute }: { rootRoute: AnyRoute
     },
   })
 
-  return appRoute.addChildren([
+  return [
     stackDemoFeatureRoute.addChildren([stackDemoIndexRoute]),
-  ])
+  ]
+}
+
+export function createDashboardLayoutRoutes({ rootRoute }: { rootRoute: AnyRoute }) {
+  const appRoute = createDashboardLayoutRoute({ rootRoute })
+  return appRoute.addChildren(createDashboardChildren({ appRoute }))
 }
