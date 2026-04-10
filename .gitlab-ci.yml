@@ -6,6 +6,8 @@ pages:
     VITE_REACT_COMPILER: "true"
     VITE_ENABLE_DEV_ROUTES: "true"
   script:
+    - echo "Deploying to $CI_PAGES_URL"
+    - echo "https://seed-vite-react-01bb26.gitlab.io/"
     - npm ci
     - export BASE_URL="$(node -p 'new URL(process.env.CI_PAGES_URL).pathname.replace(/\/$/, "") + "/"')"
     - npm run build
