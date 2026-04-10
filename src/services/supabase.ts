@@ -1,14 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 import { mockSupabase } from '@/mock/mockSupabase'
+import { resolveNetworkUrl } from '@/utils/network'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
 const useMock = import.meta.env.VITE_USE_MOCK_API === 'true'
 
-// Provide fallback values for development/testing if env vars are missing
-// In a real app, you might want to throw an error if these are critical
 const realSupabase = createClient(
-  supabaseUrl || 'https://placeholder-project.supabase.co',
+  resolveNetworkUrl(supabaseUrl) || 'https://placeholder-project.supabase.co',
   supabaseAnonKey || 'placeholder-anon-key'
 )
 
